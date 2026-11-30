@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e5a61">
+<title>Mon Radar Pro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mon Radar Pro">
+<meta name="description" content="Prospection locale Team Synergie : où vendre et avec qui s'associer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, pratique, entre conseillères
+   IDEA: le carnet de tournée d'une conseillère : on repère, on note, on contacte
+   PICTURE: la recherche elle-même, en haut, sur un bandeau bleu canard
+   COLOUR and TYPE: bleu canard dominant, blanc, doré en accent ; Marcellus + Nunito Sans
+   LAYOUT: une colonne, barre d'onglets en bas sur téléphone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1d20);--card:light-dark(#ffffff,#10292d);--soft:light-dark(#eef5f5,#14353a);
+--ink:light-dark(#13282b,#e8f1f1);--mute:light-dark(#5a6f72,#9fb7b9);--line:light-dark(#d8e4e4,#24474c);
+--teal:#0e5a61;--teal2:#083c41;--gold:#c8a24c;--gold2:light-dark(#8a6a1f,#e2c374);--red:light-dark(#a33b2b,#f09a8b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+a{color:var(--teal)}@media(prefers-color-scheme:dark){a{color:#7fc8cf}}
+header{background:linear-gradient(160deg,var(--teal),var(--teal2));color:#fff;padding:22px max(5vw,16px) 26px}
+header .brand{display:flex;align-items:center;gap:10px;font-size:13px;color:#f1dfb0}
+header .brand svg{flex:none}
+header h1{font-size:clamp(30px,7vw,44px);text-wrap:balance}
+.logo{display:flex;align-items:center;gap:12px;margin:10px 0 6px}.logo svg{flex:none}
+.ic{width:18px;height:18px;flex:none;vertical-align:-3px}
+.chip{display:inline-flex;align-items:center;gap:7px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px}.seg .ic{width:20px;height:20px}
+.tag{display:inline-flex;align-items:center;gap:5px}.tag .ic{width:14px;height:14px}
+.hello{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0 4px}
+.hello div{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.hello b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;margin-bottom:2px}.hello .ic{color:var(--gold2);width:22px;height:22px}
+header p{margin:0;color:#cfe3e4;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,14px)}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:14px;padding:4px;margin-top:18px;gap:4px}
+.seg button{flex:1;border:0;border-radius:10px;padding:12px 8px;font:700 15px "Nunito Sans";color:#fff;background:transparent;cursor:pointer;min-height:44px}
+.seg button.on{background:#fff;color:var(--teal2)}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
+input,select,textarea{font:16px "Nunito Sans";color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-height:46px}
+header input{border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:700 15px "Nunito Sans";cursor:pointer;min-height:46px;background:var(--gold);color:#2a1f05;white-space:nowrap}
+.btn.ghost{background:var(--soft);color:var(--ink)}.btn.line{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.small{min-height:38px;padding:7px 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header .row{margin-top:10px;color:#e3eeee;font-size:14px}
+header select{width:auto;min-height:40px;padding:6px 10px;border-color:transparent}
+.linkbtn{background:none;border:0;color:#f1dfb0;font:600 14px "Nunito Sans";text-decoration:underline;cursor:pointer;padding:8px 0;min-height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px "Nunito Sans";cursor:pointer;min-height:40px}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip b{font-weight:700;color:var(--gold2);margin-left:4px}.chip.on b{color:#f1dfb0}
+.status{margin:12px 0;color:var(--mute);font-size:15px}
+.status.err{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.card h3{font-size:19px}
+.meta{color:var(--mute);font-size:14px;margin:4px 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--teal);margin-right:6px}
+@media(prefers-color-scheme:dark){.tag{color:#9fd8dd}}
+.tag.gold{background:rgba(200,162,76,.18);color:var(--gold2)}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:10px}
+.links a{white-space:nowrap}
+.dist{white-space:nowrap;font-weight:700;color:var(--gold2)}
+.ideas{background:var(--soft);border-radius:16px;padding:14px 16px;margin:16px 0}
+.ideas h2{font-size:20px;margin-bottom:6px}
+.ideas .links{margin:8px 0 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px max(env(safe-area-inset-left),6px) max(env(safe-area-inset-bottom),6px);z-index:5}
+nav.tabs button{flex:1;border:0;background:none;color:var(--mute);font:700 13px "Nunito Sans";padding:6px 4px;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px}
+nav.tabs button.on{color:var(--teal);background:var(--soft)}
+@media(prefers-color-scheme:dark){nav.tabs button.on{color:#9fd8dd}}
+nav.tabs svg{width:22px;height:22px}
+.view{display:none}.view.on{display:block}
+.pagehead{padding:22px 0 4px}.pagehead h2{font-size:28px}
+.pagehead p{color:var(--mute);margin:6px 0 0}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.stat div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.stat b{display:block;font:400 24px Marcellus,serif;color:var(--ink)}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,25,28,.55)}
+dialog .in{padding:18px}
+dialog h3{font-size:22px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--teal2);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.foot{color:var(--mute);font-size:13px;margin:26px 0 10px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(min-width:900px){nav.tabs{max-width:880px;margin:0 auto;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
+</style>
+</head>
+<body>
+
+<!-- ========== RECHERCHE ========== -->
+<section class="view on" id="v-search">
+<header>
+  <div class="wrap">
+    <div class="brand">TEAM SYNERGIE · Grandir ensemble, réussir ensemble.</div>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset="1" stop-color="#b38c36"/></linearGradient></defs><g fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"><circle cx="32" cy="34" r="22" opacity=".55"/><circle cx="32" cy="34" r="14" opacity=".8"/><circle cx="32" cy="34" r="6"/><path d="M32 34V12"/></g><path d="M32 34V12a22 22 0 0 1 19 11z" fill="#f3dc9a" opacity=".3"/><circle cx="32" cy="34" r="2.6" fill="url(#lg)"/><path d="M45 26c-4-4.6-4.3-6.6-4.3-8a4.3 4.3 0 0 1 8.6 0c0 1.4-.3 3.4-4.3 8z" fill="url(#lg)"/><circle cx="45" cy="17.8" r="1.6" fill="#0e5a61"/></svg>
+      <h1>Mon Radar Pro</h1>
+    </div>
+    <p>Trouvez où vendre et avec qui vous associer, autour de chez vous.</p>
+    <div class="seg" role="tablist">
+      <button id="m-vente" class="on" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v9h14v-9M10 21v-5h4v5"/></svg>Où vendre</button>
+      <button id="m-part" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2M13 15l2.5 2.5a1.4 1.4 0 0 0 2-2l-3-3M10.5 13.5l-2.3-2.3a1.4 1.4 0 0 1 0-2L11 6.5a2.8 2.8 0 0 1 3.4-.4L21 10M3 10l5-5M3 10l7 7a1.4 1.4 0 0 0 2-2M21 10l-3 3"/></svg>Partenaires</button>
+    </div>
+    <form class="search" id="f-search">
+      <input id="q" type="search" placeholder="Ville ou code postal" autocomplete="off" aria-label="Ville ou code postal">
+      <button class="btn" type="submit">Rechercher</button>
+    </form>
+    <div class="row">
+      <label for="radius">Rayon</label>
+      <select id="radius"><option>5</option><option selected>10</option><option>20</option><option>30</option></select> km
+      <button class="linkbtn" id="b-geo" type="button">Autour de moi</button>
+    </div>
+    <div class="row" id="alt"></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div class="hello" id="hello">
+    <div><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Repérer</b>CSE, mairies, marchés, instituts… autour de chez vous</div>
+    <div><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Suivre</b>Votre liste avec un statut pour chaque contact</div>
+    <div><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contacter</b>Des messages prêts, signés à votre nom</div>
+  </div>
+  <div class="status" id="status">Choisissez les types de lieux, puis lancez une recherche.</div>
+  <div id="results"></div>
+  <div class="ideas" id="ideas" hidden></div>
+  <p class="foot">Données publiques : API Recherche d'entreprises et géo.api.gouv.fr (data.gouv.fr), OpenStreetMap. Les téléphones et sites viennent d'OpenStreetMap quand ils y sont renseignés.</p>
+</div>
+</section>
+
+<!-- ========== MA LISTE ========== -->
+<section class="view" id="v-list">
+<div class="wrap">
+  <div class="pagehead"><h2>Ma liste</h2><p>Votre liste reste sur ce téléphone.</p></div>
+  <div class="stat" id="stats"></div>
+  <div class="row">
+    <select id="fStat" aria-label="Filtrer par statut" style="flex:1"></select>
+    <button class="btn ghost" id="b-add" type="button">+ Ajouter un lieu</button>
+  </div>
+  <div id="list"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn line" id="b-csv" type="button">Exporter en CSV</button>
+  </div>
+</div>
+</section>
+
+<!-- ========== MESSAGES ========== -->
+<section class="view" id="v-msg">
+<div class="wrap">
+  <div class="pagehead"><h2>Messages prêts</h2><p>Vos coordonnées s'ajoutent toutes seules en signature.</p></div>
+  <div class="card">
+    <label class="f" for="sName">Votre prénom et nom</label>
+    <input id="sName" placeholder="Ex. Virginie Baptiste">
+    <label class="f" for="sTel">Votre téléphone</label>
+    <input id="sTel" type="tel" placeholder="06 …">
+    <label class="f" for="sMail">Votre e-mail</label>
+    <input id="sMail" type="email" placeholder="vous@exemple.fr">
+  </div>
+  <label class="f" for="tSel">Modèle</label>
+  <select id="tSel"></select>
+  <label class="f" for="tTxt">Texte (modifiable, gardé sur ce téléphone)</label>
+  <textarea id="tTxt" rows="12"></textarea>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" id="b-copyT" type="button">Copier</button>
+    <button class="btn line" id="b-resetT" type="button">Revenir au texte d'origine</button>
+  </div>
+  <p class="foot">Dans le texte, [Lieu] et [Ville] sont remplacés par le nom du contact quand vous ouvrez un message depuis Ma liste.</p>
+</div>
+</section>
+
+<nav class="tabs" aria-label="Navigation">
+  <button class="on" data-v="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher</button>
+  <button data-v="list" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span id="nCount">Ma liste</span></button>
+  <button data-v="msg" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages</button>
+</nav>
+
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('tsp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tsp_'+k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)};
+
+/* ---------- Catégories ---------- */
+const CATS={
+ cse:{g:'vente',label:'CSE (50+ salariés)',src:'cse',tpl:'cse'},
+ comite:{g:'vente',label:'Comités des fêtes',src:'comite',tpl:'asso'},
+ asso:{g:'vente',label:'Associations',src:'asso',tpl:'asso'},
+ mairie:{g:'vente',label:'Mairies',osm:['["amenity"="townhall"]'],tpl:'mairie'},
+ marche:{g:'vente',label:'Marchés',osm:['["amenity"="marketplace"]'],tpl:'marche'},
+ salle:{g:'vente',label:'Salles des fêtes',osm:['["amenity"="community_centre"]','["amenity"="events_venue"]'],tpl:'mairie'},
+ institut:{g:'part',label:'Instituts & ongleries',osm:['["shop"="beauty"]'],tpl:'partenaire'},
+ coiffeur:{g:'part',label:'Coiffeurs',osm:['["shop"="hairdresser"]'],tpl:'partenaire'},
+ spa:{g:'part',label:'Spas & massages',osm:['["shop"="massage"]','["leisure"="spa"]'],tpl:'partenaire'},
+ cadeau:{g:'part',label:'Boutiques cadeaux & déco',osm:['["shop"="gift"]','["shop"="interior_decoration"]'],tpl:'partenaire'},
+ mode:{g:'part',label:'Boutiques de mode',osm:['["shop"="clothes"]','["shop"="boutique"]'],tpl:'partenaire'},
+ fleur:{g:'part',label:'Fleuristes',osm:['["shop"="florist"]'],tpl:'partenaire'},
+ sport:{g:'part',label:'Salles de sport',osm:['["leisure"="fitness_centre"]'],tpl:'partenaire'},
+ autre:{g:'',label:'Autre',tpl:'partenaire'}
+};
+const IC={
+ cse:'<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/>',
+ comite:'<path d="M3 4h18M4 4l3 6 3-6M10 4l3 6 3-6M16 4l3 6 2-4M8 14l.8 1.8 1.9.2-1.4 1.3.4 1.9L8 18.2l-1.7 1 .4-1.9-1.4-1.3 1.9-.2zM17 13v7M14.5 15.5h5"/>',
+ asso:'<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16.5 14.6A5 5 0 0 1 21 20"/>',
+ mairie:'<path d="M3 21h18M4 10h16M12 3l8.5 5h-17zM6 10v8M10 10v8M14 10v8M18 10v8"/>',
+ marche:'<path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v9h14v-9M10 21v-5h4v5"/>',
+ salle:'<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M12 17.5l-2.6-2.5a1.7 1.7 0 1 1 2.6-2.1 1.7 1.7 0 1 1 2.6 2.1z"/>',
+ institut:'<path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8zM18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2-2.2-.8 2.2-.8z"/>',
+ coiffeur:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/>',
+ spa:'<path d="M12 20c-4.5 0-8.5-3-9-7 3.5 0 6.5 1.5 9 4.5 2.5-3 5.5-4.5 9-4.5-.5 4-4.5 7-9 7zM12 17.5c-2.2-2.3-3-5.5-1.6-9.5.6.8 1.6 1.2 1.6 1.2s1-.4 1.6-1.2c1.4 4 .6 7.2-1.6 9.5z"/>',
+ cadeau:'<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7S10 3 8 3.5 7 7 12 7zm0 0s2-4 4-3.5S17 7 12 7z"/>',
+ mode:'<path d="M12 6.5a2 2 0 1 1 2-2M12 6.5V8l-8.6 6.4A1 1 0 0 0 4 16.2h16a1 1 0 0 0 .6-1.8L12 8"/>',
+ fleur:'<circle cx="12" cy="8" r="2"/><path d="M12 6a2.5 2.5 0 1 1 2.4 1.7M14.4 8.3a2.5 2.5 0 1 1-1.5 2.9M11.1 11.2a2.5 2.5 0 1 1-1.5-2.9M9.6 7.7A2.5 2.5 0 1 1 12 6M12 10v11M12 17c-1.5-2-3.5-2.5-5-2 .5 2 2.5 3 5 2zm0 1c1.5-2 3.5-2.5 5-2-.5 2-2.5 3-5 2z"/>',
+ sport:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',
+ autre:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+};
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.autre}</svg>`;
+const TRANCHES={'21':'50 à 99 salariés','22':'100 à 199 salariés','31':'200 à 249 salariés','32':'250 à 499 salariés','41':'500 à 999 salariés','42':'1 000 à 1 999 salariés','51':'2 000 à 4 999 salariés','52':'5 000 à 9 999 salariés','53':'10 000 salariés et plus'};
+const STATUTS=['À contacter','Contacté','Relance','Rendez-vous','Partenaire / stand obtenu','Pas intéressé'];
+
+let mode=store.get('mode','vente');
+let sel=store.get('sel',{vente:['cse','comite','mairie','marche'],part:['institut','coiffeur','spa']});
+let place=null, found=[], viewCat=null;
+let list=store.get('list',[]);
+
+/* ---------- Modèles de messages ---------- */
+const TPL={
+ cse:{label:'CSE : proposer une vente pour les salariés',txt:`Bonjour,
+
+Je suis conseillère indépendante Chogan près de [Ville]. Je propose des parfums, soins et cosmétiques fabriqués en Italie, à petits prix.
+
+Je souhaiterais proposer au CSE de [Lieu] une vente ou un stand pour les salariés (Noël, fête des mères, journée bien-être…), avec des échantillons à tester sur place. Cela ne coûte rien au CSE.
+
+Seriez-vous d'accord pour en parler quelques minutes ? Je peux aussi vous envoyer le catalogue.
+
+Belle journée,`},
+ asso:{label:'Association / comité des fêtes : demander un emplacement',txt:`Bonjour,
+
+Je suis conseillère indépendante Chogan (parfums et cosmétiques) près de [Ville].
+
+J'aimerais savoir si [Lieu] organise prochainement un marché, un marché de Noël, une brocante ou une fête où je pourrais réserver un emplacement d'exposante.
+
+Pourriez-vous m'indiquer les dates et les conditions d'inscription ?
+
+Merci d'avance et belle journée,`},
+ mairie:{label:'Mairie / salle : marché de Noël et événements',txt:`Bonjour,
+
+Je suis conseillère indépendante Chogan (parfums et cosmétiques) et j'habite près de [Ville].
+
+Je souhaiterais participer en tant qu'exposante aux événements de la commune (marché de Noël, fête du village, forum…). Pourriez-vous m'indiquer qui contacter et comment s'inscrire ?
+
+Je vous remercie par avance,`},
+ marche:{label:'Marché : demander une place',txt:`Bonjour,
+
+Je suis conseillère indépendante Chogan (parfums et cosmétiques) près de [Ville].
+
+Je souhaiterais obtenir une place, même occasionnelle, sur le marché [Lieu]. Pourriez-vous me dire à qui m'adresser (placier, mairie) et quelles sont les conditions ?
+
+Merci beaucoup,`},
+ partenaire:{label:'Commerce : proposer un partenariat',txt:`Bonjour,
+
+Je suis conseillère indépendante Chogan près de [Ville] : parfums, soins et cosmétiques fabriqués en Italie.
+
+J'aime beaucoup [Lieu] et je pense que nos clientèles se ressemblent. Je vous propose une collaboration simple, à définir ensemble : un petit présentoir, une soirée découverte, ou une offre pour vos clientes.
+
+Puis-je passer vous présenter quelques produits, quand cela vous arrange ?
+
+Belle journée,`}
+};
+let tplEdits=store.get('tpl',{});
+const tplText=k=>tplEdits[k]??TPL[k].txt;
+const sign=()=>{const s=store.get('me',{});return [s.name,s.tel,s.mail].filter(Boolean).join('\n')};
+const fill=(k,c)=>{let t=tplText(k);t=t.replace(/\[Lieu\]/g,c?.nom||'votre structure').replace(/\[Ville\]/g,c?.ville||place?.nom||'chez moi');const s=sign();return s?t+'\n'+s:t};
+
+/* ---------- Utilitaires ---------- */
+const dist=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r;const h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const getJSON=async(url,opt)=>{const r=await fetch(url,opt);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+const gsearch=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+const maps=(n,a)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([n,a].filter(Boolean).join(' '));
+const fmtD=d=>d==null?'':(d<1?Math.round(d*1000)+' m':d.toFixed(1).replace('.',',')+' km');
+
+/* ---------- Mode et puces ---------- */
+function setMode(m){mode=m;store.set('mode',m);$('#m-vente').classList.toggle('on',m==='vente');$('#m-part').classList.toggle('on',m==='part');viewCat=null;renderChips();renderResults()}
+function renderChips(){
+  const keys=Object.keys(CATS).filter(k=>CATS[k].g===mode);
+  $('#chips').innerHTML=keys.map(k=>{const n=found.filter(r=>r.cat===k).length;return `<button type="button" class="chip ${sel[mode].includes(k)?'on':''}" data-k="${k}">${icon(k)}${esc(CATS[k].label)}${found.length&&sel[mode].includes(k)?`<b>${n}</b>`:''}</button>`}).join('');
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;const s=sel[mode];const i=s.indexOf(k);i<0?s.push(k):s.splice(i,1);store.set('sel',sel);renderChips();renderResults()});
+$('#m-vente').onclick=()=>setMode('vente');$('#m-part').onclick=()=>setMode('part');
+
+/* ---------- Géocodage ---------- */
+async function findPlaces(q){
+  q=q.trim();
+  const f='fields=nom,code,codesPostaux,centre,codeDepartement,population&limit=6';
+  const url=/^\d{5}$/.test(q)?`https://geo.api.gouv.fr/communes?codePostal=${q}&${f}`:`https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(q)}&boost=population&${f}`;
+  const r=await getJSON(url);
+  return r.filter(c=>c.centre).map(c=>({nom:c.nom,dep:c.codeDepartement,cp:(c.codesPostaux||[])[0]||'',lat:c.centre.coordinates[1],lon:c.centre.coordinates[0]}));
+}
+function showAlt(alts){
+  $('#alt').innerHTML=alts.length>1?'Pas la bonne ville ? '+alts.slice(1).map((a,i)=>`<button type="button" class="linkbtn" data-i="${i+1}">${esc(a.nom)} (${esc(a.dep)})</button>`).join(' '):'';
+  $('#alt').onclick=e=>{const b=e.target.closest('button');if(!b)return;place=alts[+b.dataset.i];showAlt([]);run()};
+}
+$('#f-search').addEventListener('submit',async e=>{
+  e.preventDefault();const q=$('#q').value;if(!q.trim())return;
+  setStatus('Recherche de la ville…');
+  try{const alts=await findPlaces(q);if(!alts.length){setStatus('Ville introuvable. Essayez avec le code postal.',1);return}
+    place=alts[0];showAlt(alts);run()}catch(err){setStatus('Connexion impossible. Vérifiez internet et réessayez.',1)}
+});
+$('#b-geo').onclick=()=>{
+  if(!navigator.geolocation){setStatus('La localisation n\'est pas disponible sur cet appareil.',1);return}
+  setStatus('Localisation en cours…');
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const lat=p.coords.latitude,lon=p.coords.longitude;let nom='ma position',dep='';
+    try{const r=await getJSON(`https://geo.api.gouv.fr/communes?lat=${lat}&lon=${lon}&fields=nom,codeDepartement`);if(r[0]){nom=r[0].nom;dep=r[0].codeDepartement}}catch(e){}
+    place={nom,dep,lat,lon};$('#q').value=nom;showAlt([]);run();
+  },()=>setStatus('Localisation refusée. Tapez plutôt votre ville.',1),{timeout:12000});
+};
+function setStatus(t,err){const s=$('#status');s.textContent=t;s.classList.toggle('err',!!err)}
+
+/* ---------- Sources ---------- */
+function entRow(r,cat){
+  const e=(r.matching_etablissements&&r.matching_etablissements[0])||r.siege||{};
+  const lat=parseFloat(e.latitude),lon=parseFloat(e.longitude);
+  return {id:'ent-'+(e.siret||r.siren),cat,nom:r.nom_complet||r.nom_raison_sociale||'Sans nom',adresse:e.adresse||'',ville:e.libelle_commune||'',
+    lat:isNaN(lat)?null:lat,lon:isNaN(lon)?null:lon,info:TRANCHES[r.tranche_effectif_salarie]||'',siren:r.siren,tel:'',site:'',email:''};
+}
+async function srcEnt(params,cat,pages){
+  const out=[];
+  for(let p=1;p<=pages;p++){
+    const r=await getJSON(`https://recherche-entreprises.api.gouv.fr/near_point?lat=${place.lat}&long=${place.lon}&radius=${$('#radius').value}&per_page=25&page=${p}&${params}`);
+    (r.results||[]).forEach(x=>out.push(entRow(x,cat)));
+    if(!r.total_pages||p>=r.total_pages)break;
+  }
+  return out;
+}
+async function srcComite(){
+  if(!place.dep)return[];
+  const out=[];
+  for(let p=1;p<=2;p++){
+    const r=await getJSON(`https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent('comite des fetes')}&departement=${place.dep}&per_page=25&page=${p}`);
+    (r.results||[]).forEach(x=>out.push(entRow(x,'comite')));
+    if(!r.total_pages||p>=r.total_pages)break;
+  }
+  return out.filter(x=>x.lat!=null&&dist(place.lat,place.lon,x.lat,x.lon)<=+$('#radius').value);
+}
+const parseF=f=>{const m=f.match(/\["(.+?)"="(.+?)"\]/);return m?[m[1],m[2]]:null};
+async function srcOSM(keys){
+  if(!keys.length)return[];
+  const R=+$('#radius').value*1000;
+  const parts=keys.flatMap(k=>CATS[k].osm).map(f=>`nwr${f}(around:${R},${place.lat},${place.lon});`).join('');
+  const q=`[out:json][timeout:30];(${parts});out center tags 400;`;
+  const r=await getJSON('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+  const out=[];
+  for(const el of r.elements||[]){
+    const t=el.tags||{};
+    const cat=keys.find(k=>CATS[k].osm.some(f=>{const p=parseF(f);return p&&t[p[0]]===p[1]}));
+    if(!cat)continue;
+    const nom=t.name||t.brand||(cat==='mairie'?'Mairie':cat==='marche'?'Marché':'');
+    if(!nom)continue;
+    const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;
+    out.push({id:'osm-'+el.type+el.id,cat,nom,
+      adresse:[[t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '),[t['addr:postcode'],t['addr:city']].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+      ville:t['addr:city']||'',lat,lon,tel:t.phone||t['contact:phone']||'',site:t.website||t['contact:website']||'',email:t.email||t['contact:email']||'',
+      info:t.opening_hours?'Horaires : '+t.opening_hours:''});
+  }
+  return out;
+}
+
+/* ---------- Lancer la recherche ---------- */
+async function run(){
+  if(!place)return;
+  const keys=sel[mode];
+  if(!keys.length){setStatus('Choisissez au moins un type de lieu.',1);return}
+  setStatus(`Recherche autour de ${place.nom} (${$('#radius').value} km)…`);
+  found=[];viewCat=null;$('#hello').hidden=true;renderChips();$('#results').innerHTML='';
+  const jobs=[],fails=[];
+  if(keys.includes('cse'))jobs.push(srcEnt('tranche_effectif_salarie=21,22,31,32,41,42,51,52,53','cse',2).catch(()=>{fails.push('CSE');return[]}));
+  if(keys.includes('asso'))jobs.push(srcEnt('nature_juridique=9220','asso',2).catch(()=>{fails.push('associations');return[]}));
+  if(keys.includes('comite'))jobs.push(srcComite().catch(()=>{fails.push('comités des fêtes');return[]}));
+  const ok=keys.filter(k=>CATS[k].osm);
+  if(ok.length)jobs.push(srcOSM(ok).catch(()=>{fails.push('commerces et lieux (OpenStreetMap)');return[]}));
+  const res=(await Promise.all(jobs)).flat();
+  const seen=new Set();
+  found=res.filter(r=>{if(seen.has(r.id))return false;seen.add(r.id);return true}).map(r=>({...r,d:r.lat!=null?dist(place.lat,place.lon,r.lat,r.lon):null})).sort((a,b)=>(a.d??99)-(b.d??99));
+  setStatus(`${found.length} résultat${found.length>1?'s':''} autour de ${place.nom}.`+(fails.length?` Pas de réponse pour : ${fails.join(', ')} (réessayez dans un instant).`:''),fails.length&&!found.length);
+  renderChips();renderResults();
+}
+
+/* ---------- Affichage des résultats ---------- */
+const inList=id=>list.some(c=>c.id===id);
+function cardHTML(r,inMine){
+  const c=CATS[r.cat]||CATS.autre;
+  const links=[];
+  if(r.tel)links.push(`<a href="tel:${esc(r.tel.replace(/\s/g,''))}">${esc(r.tel)}</a>`);
+  if(r.email)links.push(`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`);
+  if(r.site)links.push(`<a href="${esc(/^https?:/.test(r.site)?r.site:'https://'+r.site)}" target="_blank" rel="noopener">Site web</a>`);
+  links.push(`<a href="${esc(maps(r.nom,r.adresse||r.ville))}" target="_blank" rel="noopener">Plan</a>`);
+  if(r.siren)links.push(`<a href="https://annuaire-entreprises.data.gouv.fr/entreprise/${esc(r.siren)}" target="_blank" rel="noopener">Fiche entreprise</a>`);
+  if(!r.tel)links.push(`<a href="${esc(gsearch((r.cat==='cse'?'CSE ':'')+r.nom+' '+(r.ville||'')+' contact'))}" target="_blank" rel="noopener">Chercher le contact</a>`);
+  return `<article class="card" data-id="${esc(r.id)}">
+    <h3>${esc(r.nom)}</h3>
+    <div class="meta"><span class="tag">${icon(CATS[r.cat]?r.cat:'autre')}${esc(c.label)}</span>${r.d!=null?`<span class="dist">${fmtD(r.d)}</span> · `:''}${esc(r.adresse||r.ville)}</div>
+    ${r.info?`<div class="meta">${esc(r.info)}</div>`:''}
+    ${inMine?`<div class="meta"><span class="tag gold">${esc(r.statut)}</span>${r.note?esc(r.note):''}</div>`:''}
+    <div class="links">${links.join('')}</div>
+    <div class="row">${inMine
+      ?`<button class="btn small" data-a="msg" type="button">Message</button><button class="btn small ghost" data-a="edit" type="button">Statut et note</button>`
+      :(inList(r.id)?`<button class="btn small ghost" type="button" disabled>Dans ma liste ✓</button>`:`<button class="btn small" data-a="add" type="button">Ajouter à ma liste</button>`)}</div>
+  </article>`;
+}
+function renderResults(){
+  const keys=sel[mode];
+  const rows=found.filter(r=>keys.includes(r.cat));
+  $('#results').innerHTML=rows.length?rows.slice(0,200).map(r=>cardHTML(r,false)).join(''):(found.length?'<p class="empty">Aucun résultat pour ces types de lieux.</p>':'');
+  renderIdeas();
+}
+$('#results').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a="add"]');if(!b)return;
+  const id=b.closest('.card').dataset.id;const r=found.find(x=>x.id===id);if(!r||inList(id))return;
+  const {d,...rest}=r;list.unshift({...rest,statut:STATUTS[0],note:'',ajoute:new Date().toISOString().slice(0,10)});saveList();
+  b.outerHTML='<button class="btn small ghost" type="button" disabled>Dans ma liste ✓</button>';toast('Ajouté à votre liste');
+});
+function renderIdeas(){
+  const el=$('#ideas');if(!place){el.hidden=true;return}
+  const v=place.nom;
+  const L=mode==='vente'
+   ?[['Marchés de Noël',`marché de Noël ${v} exposants inscription`],['Salons bien-être',`salon bien-être ${v} exposants`],['Salons artisanat',`salon artisanat créateurs ${v}`],['Marchés nocturnes',`marché nocturne ${v} exposants`],['Vide-greniers',`vide-grenier ${v} inscription exposant`]]
+   :[['Instituts de beauté',`institut de beauté ${v}`],['Ongleries',`onglerie ${v}`],['Esthéticiennes à domicile',`esthéticienne à domicile ${v}`],['Créatrices locales',`créatrice bijoux ${v}`]];
+  el.hidden=false;
+  el.innerHTML=`<h2>${mode==='vente'?'Salons et événements':'Pour compléter'}</h2><div class="meta">Ces lieux ne sont pas dans les registres publics : ces recherches s'ouvrent dans Google. Ajoutez ensuite ceux que vous repérez avec « + Ajouter un lieu ».</div><div class="links">${L.map(([t,q])=>`<a href="${esc(gsearch(q))}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
+}
+
+/* ---------- Ma liste ---------- */
+function saveList(){store.set('list',list);renderList()}
+function renderList(){
+  $('#nCount').textContent=list.length?`Ma liste (${list.length})`:'Ma liste';
+  const f=$('#fStat').value||'';
+  $('#stats').innerHTML=[['Contacts',list.length],['À contacter',list.filter(c=>c.statut==='À contacter').length],['Rendez-vous',list.filter(c=>c.statut==='Rendez-vous').length],['Obtenus',list.filter(c=>c.statut==='Partenaire / stand obtenu').length]].map(([t,n])=>`<div><b>${n}</b>${t}</div>`).join('');
+  const rows=list.filter(c=>!f||c.statut===f);
+  $('#list').innerHTML=rows.length?rows.map(c=>cardHTML(c,true)).join(''):`<p class="empty">${list.length?'Aucun contact avec ce statut.':'Votre liste est vide. Ajoutez des lieux depuis la recherche.'}</p>`;
+}
+$('#fStat').innerHTML='<option value="">Tous les statuts</option>'+STATUTS.map(s=>`<option>${esc(s)}</option>`).join('');
+$('#fStat').onchange=renderList;
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const c=list.find(x=>x.id===b.closest('.card').dataset.id);if(!c)return;
+  b.dataset.a==='msg'?openMsg(c):openEdit(c);
+});
+const dlg=$('#dlg');
+const openDlg=h=>{$('#dlgIn').innerHTML=h;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+const closeDlg=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
+function openEdit(c){
+  openDlg(`<h3>${esc(c.nom)}</h3>
+  <label class="f" for="eS">Statut</label><select id="eS">${STATUTS.map(s=>`<option ${s===c.statut?'selected':''}>${esc(s)}</option>`).join('')}</select>
+  <label class="f" for="eT">Téléphone</label><input id="eT" type="tel" value="${esc(c.tel)}">
+  <label class="f" for="eM">E-mail</label><input id="eM" type="email" value="${esc(c.email)}">
+  <label class="f" for="eN">Note (nom du contact, date de relance…)</label><textarea id="eN" rows="4">${esc(c.note)}</textarea>
+  <div class="row" style="margin-top:14px"><button class="btn" id="eOk" type="button">Enregistrer</button><button class="btn line" id="eX" type="button">Fermer</button><button class="btn line" id="eDel" type="button" style="margin-left:auto;color:var(--red)">Retirer</button></div>`);
+  $('#eOk').onclick=()=>{c.statut=$('#eS').value;c.tel=$('#eT').value.trim();c.email=$('#eM').value.trim();c.note=$('#eN').value.trim();saveList();closeDlg();toast('Enregistré')};
+  $('#eX').onclick=closeDlg;
+  $('#eDel').onclick=()=>{const b=$('#eDel');if(b.dataset.sure){list=list.filter(x=>x!==c);saveList();closeDlg();toast('Retiré de la liste')}else{b.dataset.sure=1;b.textContent='Confirmer le retrait'}};
+}
+function openMsg(c){
+  const k=(CATS[c.cat]||CATS.autre).tpl;
+  openDlg(`<h3>Message pour ${esc(c.nom)}</h3>
+  <label class="f" for="mK">Modèle</label><select id="mK">${Object.keys(TPL).map(x=>`<option value="${x}" ${x===k?'selected':''}>${esc(TPL[x].label)}</option>`).join('')}</select>
+  <label class="f" for="mT">Texte</label><textarea id="mT" rows="12"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="mC" type="button">Copier</button>
+  ${c.tel?`<a class="btn ghost" id="mSms" href="#" style="text-decoration:none">SMS</a>`:''}
+  ${c.email?`<a class="btn ghost" id="mMail" href="#" style="text-decoration:none">E-mail</a>`:''}
+  <button class="btn line" id="mX" type="button">Fermer</button></div>
+  <p class="meta">Après l'envoi, passez le statut à « Contacté ».</p>`);
+  const up=()=>{const t=fill($('#mK').value,c);$('#mT').value=t;
+    if($('#mSms'))$('#mSms').href='sms:'+c.tel.replace(/\s/g,'')+'?&body='+encodeURIComponent(t);
+    if($('#mMail'))$('#mMail').href='mailto:'+c.email+'?subject='+encodeURIComponent('Conseillère Chogan – '+c.nom)+'&body='+encodeURIComponent(t)};
+  up();$('#mK').onchange=up;
+  $('#mT').oninput=()=>{const t=$('#mT').value;if($('#mSms'))$('#mSms').href='sms:'+c.tel.replace(/\s/g,'')+'?&body='+encodeURIComponent(t);if($('#mMail'))$('#mMail').href='mailto:'+c.email+'?body='+encodeURIComponent(t)};
+  $('#mC').onclick=()=>copy($('#mT').value);$('#mX').onclick=closeDlg;
+}
+$('#b-add').onclick=()=>{
+  openDlg(`<h3>Ajouter un lieu</h3><p class="meta">Un salon, un marché de Noël, une boutique repérée…</p>
+  <label class="f" for="aN">Nom</label><input id="aN">
+  <label class="f" for="aC">Type</label><select id="aC">${Object.keys(CATS).map(k=>`<option value="${k}">${esc(CATS[k].label)}</option>`).join('')}</select>
+  <label class="f" for="aV">Ville / adresse</label><input id="aV">
+  <label class="f" for="aT">Téléphone</label><input id="aT" type="tel">
+  <label class="f" for="aM">E-mail</label><input id="aM" type="email">
+  <label class="f" for="aNo">Note (date, prix du stand…)</label><textarea id="aNo" rows="3"></textarea>
+  <div class="row" style="margin-top:14px"><button class="btn" id="aOk" type="button">Ajouter</button><button class="btn line" id="aX" type="button">Annuler</button></div>`);
+  $('#aC').value='autre';
+  $('#aOk').onclick=()=>{const n=$('#aN').value.trim();if(!n){$('#aN').focus();return}
+    const v=$('#aV').value.trim();
+    list.unshift({id:'main-'+Date.now(),cat:$('#aC').value,nom:n,adresse:v,ville:v,tel:$('#aT').value.trim(),email:$('#aM').value.trim(),site:'',info:'',statut:STATUTS[0],note:$('#aNo').value.trim(),ajoute:new Date().toISOString().slice(0,10)});
+    saveList();closeDlg();toast('Ajouté')};
+  $('#aX').onclick=closeDlg;
+};
+$('#b-csv').onclick=()=>{
+  if(!list.length){toast('Votre liste est vide');return}
+  const H=['Nom','Type','Adresse','Téléphone','E-mail','Site','Statut','Note','Ajouté le'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv='﻿'+[H.map(q).join(';'),...list.map(c=>[c.nom,(CATS[c.cat]||CATS.autre).label,c.adresse||c.ville,c.tel,c.email,c.site,c.statut,c.note,c.ajoute].map(q).join(';'))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='mon-radar-pro.csv';document.body.appendChild(a);a.click();a.remove();
+};
+
+/* ---------- Messages ---------- */
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Texte copié')}catch(e){toast('Sélectionnez le texte pour le copier')}}
+const me=store.get('me',{});$('#sName').value=me.name||'';$('#sTel').value=me.tel||'';$('#sMail').value=me.mail||'';
+['sName','sTel','sMail'].forEach(id=>$('#'+id).addEventListener('input',()=>store.set('me',{name:$('#sName').value.trim(),tel:$('#sTel').value.trim(),mail:$('#sMail').value.trim()})));
+$('#tSel').innerHTML=Object.keys(TPL).map(k=>`<option value="${k}">${esc(TPL[k].label)}</option>`).join('');
+const loadT=()=>{$('#tTxt').value=tplText($('#tSel').value)};
+$('#tSel').onchange=loadT;
+$('#tTxt').oninput=()=>{tplEdits[$('#tSel').value]=$('#tTxt').value;store.set('tpl',tplEdits)};
+$('#b-resetT').onclick=()=>{delete tplEdits[$('#tSel').value];store.set('tpl',tplEdits);loadT();toast('Texte d\'origine remis')};
+$('#b-copyT').onclick=()=>{const s=sign();copy($('#tTxt').value+(s?'\n'+s:''))};
+loadT();
+
+/* ---------- Onglets ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
+  if(b.dataset.v==='list')renderList();window.scrollTo(0,0);
+});
+
+setMode(mode);renderList();
+}
+</script>
+</body>
+</html>

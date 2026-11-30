@@ -1,0 +1,16 @@
+{
+  "name": "Mon Radar Pro – Team Synergie",
+  "short_name": "Mon Radar Pro",
+  "description": "Prospection locale pour les conseillères Team Synergie : où vendre et avec qui s'associer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e5a61",
+  "theme_color": "#0e5a61",
+  "lang": "fr",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
